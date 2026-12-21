@@ -2,7 +2,7 @@ import { compareSync, fileCompareHandlers } from 'dir-compare';
 import { lstatSync, readdirSync } from 'fs';
 import { copy } from 'fs-extra';
 import { join } from 'path';
-import Yargs from 'yargs';
+
 import rimraf from 'rimraf';
 
 import { Barrelsby } from '../src';
@@ -16,14 +16,14 @@ const console = require('better-console');
 const rimrafP = promisify(rimraf);
 
 // tslint:disable:no-console
-getArgs();
+
 const location = join(__dirname, './');
-Promise.all(
+getArgs().then(yargs => Promise.all(
   readdirSync(location)
     .map(name => join(location, name))
     .filter(path => lstatSync(path).isDirectory())
     .map(async directory => {
-      const args: Arguments = await Yargs.parse(['--config', join(directory, 'barrelsby.json')]);
+      const args: Arguments = await yargs.parse(['--config', join(directory, 'barrelsby.json')]);
       args.directory = Array.isArray(args.directory)
         ? args.directory.map((dir: string) => join(directory, dir))
         : join(directory, args.directory as string);
@@ -70,4 +70,4 @@ Promise.all(
         return comparison.differences;
       });
     })
-).then(differences => process.exit(differences.filter(differenceCount => differenceCount > 0).length));
+)).then(differences => process.exit(differences.filter(differenceCount => differenceCount > 0).length));

@@ -4,12 +4,12 @@
   "description": "Automatic TypeScript barrels for your entire code base",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node -e \"require('fs').copyFileSync('src/importEsm.js', 'bin/importEsm.js')\"",
     "clean": "rimraf bin/ && rimraf test/**/output/**",
     "prettier:fix": "prettier --write \"src/**/*.ts\"",
     "lint": "tslint --project tsconfig.json -t stylish",
     "integration-test": "ts-node test/src.ts",
-    "test": "jest",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "synk": "SNYK_CONFIG_ORG='barrelsby'; snyk test"
   },
   "repository": {

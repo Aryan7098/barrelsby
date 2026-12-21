@@ -1,5 +1,6 @@
 import fs from 'fs';
-import Yargs from 'yargs';
+import type Yargs from 'yargs';
+import { importEsm } from './importEsm';
 import { Arguments, getOptionsConfig } from './options/options';
 
 const configParser = (configPath: string): any => {
@@ -13,9 +14,13 @@ const configParser = (configPath: string): any => {
   return config;
 };
 
-export function getArgs(): Yargs.Argv<Arguments> {
+export async function getArgs(): Promise<Yargs.Argv<Arguments>> {
+  // yargs 18 is ESM only and no longer offers a singleton instance.
+  const { default: yargs } = await importEsm<{ default: typeof Yargs }>('yargs');
+
   // @ts-ignore Work around deep types.
-  return Yargs.usage('Usage: barrelsby [options]')
+  return yargs(process.argv.slice(2))
+    .usage('Usage: barrelsby [options]')
     .example('barrelsby', 'Run barrelsby')
 
     .options(getOptionsConfig(configParser))
