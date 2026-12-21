@@ -16,13 +16,17 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [18.x, 20.x]
+        # The locked mock-fs (5.2.0) used by the unit tests does not intercept the
+        # newer fs bindings (existsSync / writeFileUtf8 / readFileUtf8 fast paths)
+        # that later Node 20.x+ releases use, so tests run on Node 18 until
+        # mock-fs is upgraded.
+        node-version: [18.x]
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v5
     - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v5
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
