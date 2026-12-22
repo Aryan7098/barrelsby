@@ -35,9 +35,11 @@
   "dependencies": {
     "@types/yargs": "^17.0.10",
     "signale": "^1.4.0",
-    "yargs": "^17.4.1"
+    "yargs": "^18.0.0"
   },
   "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-env": "^7.24.0",
     "@types/fs-extra": "^11.0.1",
     "@types/jest": "^27.0.2",
     "@types/mock-fs": "^4.13.1",
@@ -45,11 +47,13 @@
     "@types/rimraf": "^3.0.2",
     "@types/signale": "^1.4.2",
     "@types/sinon": "^10.0.6",
+    "babel-jest": "^27.5.1",
+    "babel-plugin-transform-import-meta": "^2.2.1",
     "better-console": "^1.0.1",
     "dir-compare": "^4.0.0",
     "fs-extra": "^11.1.1",
     "jest": "^27.4.4",
-    "mock-fs": "^5.1.2",
+    "mock-fs": "^5.5.0",
     "prettier": "^3.0.2",
     "rimraf": "^3.0.2",
     "sinon": "^15.0.1",
@@ -79,6 +83,6 @@
     }
   ],
   "engines": {
-    "node": ">=6.0.0"
+    "node": "^20.19.0 || ^22.12.0 || >=23"
   }
 }

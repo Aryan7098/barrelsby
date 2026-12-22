@@ -15,7 +15,8 @@ const configParser = (configPath: string): any => {
 
 export function getArgs(): Yargs.Argv<Arguments> {
   // @ts-ignore Work around deep types.
-  return Yargs.usage('Usage: barrelsby [options]')
+  return Yargs(process.argv.slice(2))
+    .usage('Usage: barrelsby [options]')
     .example('barrelsby', 'Run barrelsby')
 
     .options(getOptionsConfig(configParser))
