@@ -1,12 +1,9 @@
 import { getArgs } from './args';
-import Yargs from 'yargs';
 
 describe('args module', () => {
   it('should load the get the configuration options from yargs', async () => {
     // Set up yargs.
-    getArgs();
-
-    const args = await Yargs.parse([
+    const args = await getArgs().parse([
       '--delete',
       '--directory',
       './test',
@@ -41,9 +38,7 @@ describe('args module', () => {
 describe('args module', () => {
   it('should handle legacy directory configuration options from yargs', async () => {
     // Set up yargs.
-    getArgs();
-
-    const args = await Yargs.parse(['--config', './barrelsby-legacy-directory.json']);
+    const args = await getArgs().parse(['--config', './barrelsby-legacy-directory.json']);
 
     expect(args?.config).toBeDefined();
     expect(args?.directory).toEqual(['test']);
